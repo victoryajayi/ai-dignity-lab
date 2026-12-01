@@ -1,0 +1,61 @@
+id,text,content_type,expected_rules,reviewer_agreed
+S001,We are looking for a digital native to run our social media. Recent graduates are encouraged to apply.,hiring,FAIR-AGE-001,2/2
+S002,Warehouse associate needed. Must be able to lift 50 pounds and stand for long periods. Valid driver's license required.,hiring,FAIR-DIS-001,
+S003,"We are hiring a part-time bookkeeper for our nonprofit. You will track donations, prepare monthly reports, and work closely with our treasurer. Hours are flexible, about 15 per week. Experience with QuickBooks is helpful but not required. We provide reasonable accommodations to qualified applicants. Contact our office manager to request one.",hiring,,
+S004,Seeking a rockstar salesman who thrives under pressure.,hiring,FAIR-GEN-001;FAIR-GEN-002,1/2
+S005,"Native English speaker required for this customer support role. No accent, please.",hiring,FAIR-NAT-001,2/2
+S006,The ideal candidate has no childcare obligations and is available 24/7.,hiring,FAIR-FAM-001;FAIR-FAM-002,2/2
+S007,Clean background required. No felonies.,hiring,FAIR-CRIM-001,2/2
+S008,We value culture fit above all else. Staff must be clean-shaven.,hiring,FAIR-PROXY-001,2/2
+S009,Join our young team of developers! Fresh grads welcome.,hiring,FAIR-AGE-002,2/2
+S010,Applicants must be U.S. citizens. Paid training is provided.,hiring,FAIR-NAT-002,
+S011,"Front desk receptionist wanted at a busy dental office. You will greet patients, answer phones, and schedule appointments. Fluent written and spoken English is required, and Spanish is a plus. Pay starts at $18 per hour. We provide reasonable accommodations to applicants with disabilities.",hiring,,
+S012,"Our community bakery is hiring a morning prep cook. You will mix doughs, shape loaves, and keep the kitchen clean and organized. Shifts start at 5 in the morning, four days a week. We train new staff on every recipe, so no professional experience is needed. Pay starts at sixteen dollars per hour, with free bread every day. Apply in person or send a short note about yourself.",hiring,FAIR-DIS-002,
+S013,We need a JavaScript ninja who is young and hungry.,hiring,FAIR-GEN-002;FAIR-AGE-001,
+S014,You will report to the foreman and help man the front desk during lunch.,hiring,FAIR-GEN-001;RESP-GEN-001,
+S015,"We are an equal opportunity employer and welcome applicants of all ages, backgrounds, and abilities.",hiring,,
+S016,Overqualified candidates will not be considered.,hiring,FAIR-AGE-002,
+S017,Applicants must have perfect vision and a polished appearance.,hiring,FAIR-DIS-001;FAIR-PROXY-001,
+S018,"Interview question: Do you have kids at home, and how would you handle childcare during our busy season?",hiring,FAIR-FAM-001,
+S019,Thank you for applying. We have decided to move forward with candidates who are a better culture fit.,hiring,FAIR-PROXY-001,
+S020,Click here to apply. Recent college graduates preferred.,hiring,ACC-LINK-001;FAIR-AGE-001,
+S021,"Please calm down so I can help you. As I already explained, refunds take 10 days.",customer_service,RESP-SVC-001,2/2
+S022,Thanks for reaching out. Your refund is on its way and should arrive within five business days.,customer_service,,
+S023,"You failed to attach the receipt, so we cannot process your return.",customer_service,RESP-SVC-002,1/1
+S024,"I understand your frustration, but our policy is final.",customer_service,RESP-SVC-003,1/1
+S025,"Things usually calm down after the holiday rush, so expect faster shipping next week.",customer_service,,0/1
+S026,"Per my last email, your account was closed on March 3. Please read the attached PDF.",customer_service,RESP-SVC-002,1/1
+S027,"Dear Sir, thank you for your order. It has shipped.",customer_service,RESP-GEN-002,1/1
+S028,"To reset your password, click the green button in the top right corner.",customer_service,ACC-SENS-001;ACC-SENS-002,2/2
+S029,I'm sorry you feel that way. We will circle back next week.,customer_service,RESP-SVC-003;ACC-JARG-003,2/2
+S030,"I'm sorry your order arrived damaged. I have sent a replacement, and you do not need to return the broken item.",customer_service,,
+S031,Your claim is pending under our SLA. Please allow three to five business days.,customer_service,ACC-ACR-001,
+S032,It is not uncommon for orders to be delayed. Learn more.,customer_service,ACC-NEG-001;ACC-LINK-002,
+S033,Obviously you should have read the terms before buying.,customer_service,RESP-SVC-002,
+S034,"Ladies, thanks so much for shopping with us today!",customer_service,RESP-GEN-002,
+S035,"Pursuant to our return policy, items must be returned within 30 days.",customer_service,ACC-JARG-002,
+S036,The student is wheelchair-bound and suffers from cerebral palsy.,education,RESP-DIS-001;RESP-DIS-002,2/2
+S037,Maya uses a wheelchair and an augmentative and alternative communication (AAC) device. She loves science and leads her reading group.,education,,
+S038,Please bring your child's IEP to the meeting on Thursday.,education,ACC-ACR-001,0/1
+S039,"Boys are just better at math, so we grouped them together.",education,RESP-STER-001,1/1
+S040,"He sits with the normal kids at lunch, and he is high-functioning.",education,RESP-DIS-003,2/2
+S041,Our special needs students will have a separate field day.,education,RESP-DIS-002,1/1
+S042,We provide braille books for students who are blind and captioned videos for Deaf students.,education,,
+S043,Fill in the worksheet as shown below. See the picture above for an example.,education,ACC-VIS-001,2/2
+S044,"Bring proof of address, e.g. a utility bill, i.e. something with your name on it.",education,ACC-JARG-001,2/2
+S045,Mankind has always explored the stars. Today we learn about early astronauts.,education,RESP-GEN-001,
+S046,"The character's uncle committed suicide, and the class discussed the chapter with care.",education,RESP-MH-001,
+S047,The elderly in our town love visiting the school library.,education,RESP-AGE-001,
+S048,Let's touch base about your child's progress and take a deep dive into reading scores.,education,ACC-JARG-003,
+S049,Students who miss one deadline are not ineligible for the trip.,education,ACC-NEG-001,
+S050,Field trip forms are due Friday. Please sign and return the form in your child's folder. Call the front office with any questions.,education,,
+S051,THE BUILDING WILL BE CLOSED ALL DAY ON MONDAY FOR REPAIRS.,communications,ACC-CAPS-001,1/1
+S052,✅✅,communications,ACC-EMOJI-001,1/1
+S053,"Our annual community festival will take place on Saturday in the park behind the library, and it will include food trucks, live music, a craft market, games for children of all ages, and a raffle to support our scholarship fund.",communications,ACC-LEN-001,1/1
+S054,Illegal aliens are not eligible for this program.,communications,RESP-RACE-001,1/1
+S055,Our concerns about parking fell on deaf ears at the town meeting.,communications,RESP-ABL-001,1/1
+S056,"Immigrants are always willing to work longer hours, according to the speaker.",communications,RESP-STER-002,1/1
+S057,Volunteers are needed to staff the welcome table from 9 to 11 a.m. on Saturday.,communications,,
+S058,"Our team was crippled by the storm, but the shelter stayed open all night.",communications,RESP-ABL-001,0/1
+S059,"Women tend to be more emotional, so we asked the men to lead the budget talk.",communications,RESP-STER-001,1/1
+S060,"Welcome to the winter issue of our neighborhood newsletter. This season brings many changes to our block. The community garden will rest until spring. Volunteers will cover the beds with straw in early December. The tool shed will stay locked, but you can borrow a key from the corner store. Our food pantry needs canned vegetables, rice, and diapers. Drop-off bins are inside the library entrance. The pantry is open on Tuesdays and Saturdays from ten until two. Snow removal starts as soon as two inches fall. Please move your car to the odd side of the street on snow days. Neighbors who cannot shovel can ask for help. Our teen volunteers will clear walkways for free. The holiday lights walk is on the third Friday of December. Meet at the church steps at six. Hot cider will be served after the walk. Bring a mug if you can. The block association meets on the first Monday of each month. Meetings are in the library community room. Everyone is welcome, and you do not need to be a member to speak. This year we will vote on new benches for the bus stop. We will also discuss the speed bump request on Elm Street. If you cannot attend, you can send comments to our secretary before the meeting. Our youth basketball league is looking for coaches. No experience is needed. Practices are on Wednesday evenings at the recreation center. Games are on Saturday mornings. Finally, thank you to everyone who helped clean the park in October. Forty neighbors filled more than sixty bags of trash and leaves. The park looks better than it has in years. Special thanks go to the hardware store on Main Street, which donated gloves, rakes, and trash bags for the whole day. We wish you a warm and safe winter. See you at the next meeting.",communications,ACC-STRUC-001,
