@@ -1,6 +1,6 @@
 # Methodology: how AI Dignity Lab is tested
 
-**Status:** Corpus v1 and first independent review. Last updated November 30, 2026.
+**Status:** Corpus v1, first independent review, and re-test after fixes. Last updated December 8, 2026.
 
 ## Results at a glance
 
@@ -23,7 +23,7 @@ Reviewer precision is the number to quote. Label agreement is higher because the
 
 - Every rule carries at least one `should_flag` and one `should_not_flag` example. `pytest` turns each example into a test.
 - Further tests check that rule ids are unique, every rule links to a source, content-type filtering works, broken rule files fail with a clear message, and every corpus label names a real rule.
-- **172 tests pass.** Run them with `pytest`.
+- **192 tests pass**, including tests that load every app page. Run them with `pytest`.
 
 ## 3. Independent review
 
@@ -44,6 +44,19 @@ Reviewer precision is the number to quote. Label agreement is higher because the
 | 43 | RESP-ABL-001 ("crippled by") | A conventional storm metaphor; an optional style note rather than a real problem. | Judgment call | Keep the rule at low severity. Add a limitations note that this is a style suggestion. |
 
 Changes made in response will be re-tested and reported separately, as **re-tested precision**, so the independent number above stays the measured one.
+
+### Re-tested after the fixes (December 8, 2026)
+
+The four responses above were applied. Re-scoring the reviewer's own Y and N
+answers against the flags the updated rules now raise:
+
+- Flag 19 ("calm down" about the holiday rush) no longer fires.
+- The other 43 flags still fire, and the reviewer agreed with 40 of them.
+- **Re-tested precision: 93.0%** (40 of 43). This reuses the November
+  judgments, so it is not a new independent measurement. The independent
+  figure stays 90.9% until the next review round.
+- Label agreement on the full corpus is now 100% (66 of 66 flags), with
+  recall unchanged at 93.3%.
 
 ### Useful "Y, but" notes
 

@@ -1,6 +1,6 @@
 streamlit
 pandas
-textstat
+textstat==0.7.4
 pyyaml
 plotly
 fpdf2

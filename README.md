@@ -8,3 +8,26 @@ Built by Victory Ajayi as a ChiEAC Fellow with the Chicago Education Advocacy Co
 **Status:** In development (Nov–Dec 2026)
 
 License: MIT
+
+## Run it on your computer
+
+```
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app/Home.py
+```
+
+The app opens at http://localhost:8501 with four pages: Home, Single Check,
+Rule Library, and About.
+
+## Test it
+
+```
+pytest                                   # every rule, the scorer, redaction, and the app pages
+python -m engine.cli corpus/demo_job_posting.txt --type hiring
+python -m engine.evaluate run            # compare the rules with the labeled corpus
+```
+
+See [docs/methodology.md](docs/methodology.md) for how the rules were tested.
+

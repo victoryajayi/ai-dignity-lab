@@ -19,6 +19,8 @@ suggestion: >
 limitations: >
   'Blind to' can appear in a literal description. Rules never flag the
   words 'blind' or 'deaf' on their own; check the sentence in context.
+  Common figures of speech such as 'crippled by the storm' carry no intent
+  to demean. Treat this flag as a style suggestion (November 2026 review).
 source_title: NCDJ Disability Language Style Guide
 source_url: https://ncdj.org/style-guide/
 examples:

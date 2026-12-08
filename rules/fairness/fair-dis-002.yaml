@@ -5,6 +5,7 @@ severity: medium
 match_type: metric
 metric: required_missing
 threshold: 60
+missing_label: no accommodation statement
 patterns:
   - 'accommodat'
 applies_to: [hiring]

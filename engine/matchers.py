@@ -199,7 +199,7 @@ def check_required_missing(rule, text, sentences):
     for pattern in rule["patterns"]:
         if re.search(pattern, normalize(text), re.IGNORECASE):
             return []
-    return [make_flag(rule, "statement not found", sentences[0])]
+    return [make_flag(rule, rule.get("missing_label", "statement not found"), sentences[0])]
 
 
 # Whole-text metrics: each name points to the function that runs it.

@@ -2,14 +2,14 @@ id: RESP-SVC-001
 lens: respect
 category: condescension in service replies
 severity: medium
-match_type: phrase
+match_type: regex
 patterns:
-  - calm down
-  - as I already explained
-  - as I already said
-  - as I said before
-  - as I have already explained
-  - as previously explained
+  # "calm down" only when it is aimed at the reader (reviewer fix, Nov 2026)
+  - '\b(?:please|just|you need to|you should|you have to|try to|you must)\s+calm down\b'
+  - '(?:^|(?<=[.!?,;] )|(?<=[.!?,;]))calm down\b(?!\s+(?:after|during|before|over|once|when|by|in|soon|later|tonight|this))'
+  - '\bas (?:I|we) (?:already|previously|have already) (?:explained|said|stated|mentioned)\b'
+  - '\bas (?:I|we) said before\b'
+  - '\bas previously explained\b'
 applies_to: [customer_service, communications, education]
 why: >
   These phrases tell the reader they are overreacting or not paying
@@ -21,14 +21,19 @@ suggestion: >
   next steps' or 'I can see why this is frustrating. Here is what I can
   do.'
 limitations: >
-  'Calm down' can describe a situation rather than a person ('sales
-  calm down after the holidays'). Check that it is aimed at the reader.
+  'Calm down' is flagged only when it reads as an instruction to the
+  reader. It can still misfire in unusual sentences, so check who it is
+  aimed at. Narrowed after the November 2026 independent review, which
+  found a false positive on 'things usually calm down after the holiday rush'.
 source_title: Federal Plain Language Guidelines
 source_url: https://www.plainlanguage.gov/guidelines/
 examples:
   should_flag:
     - Please calm down so I can help you.
+    - Calm down and email us again.
     - As I already explained, refunds take ten business days.
+    - As we previously stated, the office is closed.
   should_not_flag:
-    - I can help you with your refund today.
+    - Things usually calm down after the holiday rush, so expect faster shipping next week.
+    - The kids calm down once the music starts.
     - Here is a quick summary of the next steps.

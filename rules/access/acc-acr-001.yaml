@@ -16,6 +16,9 @@ suggestion: >
 limitations: >
   Flags the first unexplained use of each acronym once. Well-known terms
   are skipped through the rule's ignore list, which an organization can edit.
+  Readers who already use a term every day, such as parents invited to an
+  IEP meeting, may not need it spelled out. An organization can add such
+  terms to the ignore list for its audience (November 2026 review).
 source_title: WCAG 2.2, Success Criterion 3.1.4 Abbreviations
 source_url: https://www.w3.org/WAI/WCAG22/Understanding/abbreviations.html
 examples:
