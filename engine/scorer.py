@@ -10,7 +10,7 @@ Everything here follows the brief:
 import re
 from collections import Counter, defaultdict
 
-import textstat
+import pyphen
 
 from engine.matchers import ACRONYM, WORD, normalize, split_sentences
 
@@ -29,8 +29,26 @@ DEDUCTION = {"high": 12, "medium": 5, "low": 2}
 LENSES = ["fairness", "respect", "access"]
 
 
+# Syllable counting for the readability formulas. Pyphen hyphenates words with
+# the same dictionaries LibreOffice uses; syllables = hyphenation points + 1.
+_HYPHENATOR = pyphen.Pyphen(lang="en_US")
+
+
+def syllables(word):
+    """Count syllables in one word (at least 1)."""
+    return len(_HYPHENATOR.positions(word.lower())) + 1
+
+
 def readability(text, flags=None):
-    """The readability panel (section 3.3)."""
+    """
+    The readability panel (section 3.3).
+
+    Flesch-Kincaid grade and Flesch reading ease use their published formulas:
+      grade = 0.39 * (words / sentences) + 11.8 * (syllables / words) - 15.59
+      ease  = 206.835 - 1.015 * (words / sentences) - 84.6 * (syllables / words)
+    They are written out here, instead of using the textstat package, so the
+    app runs on any Python version without extra downloads.
+    """
     text = normalize(text)
     sentences = split_sentences(text)
     words = WORD.findall(text)
@@ -39,9 +57,17 @@ def readability(text, flags=None):
     sentence_lengths = [len(WORD.findall(s)) for s in sentences]
     unexpanded = sorted({f.matched_text for f in (flags or []) if f.rule_id == "ACC-ACR-001"})
 
+    if words and sentences:
+        words_per_sentence = len(words) / len(sentences)
+        syllables_per_word = sum(syllables(w) for w in words) / len(words)
+        grade = 0.39 * words_per_sentence + 11.8 * syllables_per_word - 15.59
+        ease = 206.835 - 1.015 * words_per_sentence - 84.6 * syllables_per_word
+    else:
+        grade = ease = 0.0
+
     return {
-        "grade": max(0.0, round(textstat.flesch_kincaid_grade(text), 1)) if words else 0.0,
-        "reading_ease": round(textstat.flesch_reading_ease(text), 1) if words else 0.0,
+        "grade": max(0.0, round(grade, 1)),
+        "reading_ease": round(ease, 1),
         "words": len(words),
         "sentences": len(sentences),
         "avg_sentence_length": round(sum(sentence_lengths) / len(sentence_lengths), 1) if sentences else 0.0,

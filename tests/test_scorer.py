@@ -71,3 +71,14 @@ def test_full_check_on_demo_posting():
         result = run_check(f.read(), load_rules(), "hiring", affects_person=True)
     assert result["score"]["verdict"] == "Do not send without human review"
     assert len(result["top_fixes"]) == 3
+
+
+def test_readability_formulas():
+    from engine.scorer import readability, syllables
+    assert syllables("cat") == 1 and syllables("accessibility") == 6
+    easy = readability("The cat sat on the mat. It was happy.")
+    hard = readability("Notwithstanding the aforementioned considerations, organizational "
+                       "accountability necessitates comprehensive documentation of "
+                       "algorithmic decision-making methodologies.")
+    assert easy["grade"] < 4 and easy["reading_ease"] > 90
+    assert hard["grade"] > 16 and hard["reading_ease"] < 10
