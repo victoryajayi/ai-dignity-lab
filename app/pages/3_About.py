@@ -71,7 +71,8 @@ st.markdown(
 
 st.header("Credits")
 st.write(
-    "Built by Victory Ajayi as a ChiEAC Fellow with the Chicago Education Advocacy "
-    "Cooperative. The code and rule library are open source under the MIT license."
+    "AI Dignity Lab is created and owned by Victory Ajayi. It was developed in "
+    "collaboration with the Chicago Education Advocacy Cooperative (ChiEAC) through "
+    "the ChiEAC Fellowship. The code and rule library are open source under the MIT license."
 )
 st.markdown(f"[View the code on GitHub]({REPO_URL})")
