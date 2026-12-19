@@ -13,6 +13,7 @@ from common import (HUMAN_REVIEW_STATEMENT, PRIVACY_NOTICE, SEVERITY_LABEL,  # n
 
 import streamlit as st  # noqa: E402
 
+from engine.report import CHECKLIST, build_report, to_docx, to_markdown, to_pdf  # noqa: E402
 from engine.scorer import CONTENT_TYPES, run_check  # noqa: E402
 
 MAX_WORDS = 5000
@@ -75,7 +76,8 @@ if st.button("Check text", type="primary"):
             affects_person=(affects == "Yes"),
             reading_target=None if level == "default" else level,
         )
-        st.session_state["survey"] = {"audience": audience, "visibility": visibility}
+        st.session_state["survey"] = {"audience": audience, "visibility": visibility,
+                                      "affects_person": affects == "Yes"}
 
 result = st.session_state.get("result")
 if not result:
@@ -146,6 +148,30 @@ r6.metric("Unexplained acronyms", len(stats["unexpanded_acronyms"]),
 if score["reading_penalty"]:
     st.caption(f"The reading grade is above the target, so {score['reading_penalty']} points "
                "were taken off the overall and Access scores.")
+
+# ---------------------------------------------------------------- review + report
+st.header("Step 3: Review and download the report")
+st.write("A person makes the final call. Work through the checklist, add your notes, "
+         "and download a report to keep with the text.")
+
+reviewer = st.text_input("Reviewer name or role (optional)",
+                         placeholder="For example: Hiring manager")
+st.markdown("**Human review checklist**")
+checked = [st.checkbox(item, key=f"check_{i}") for i, item in enumerate(CHECKLIST)]
+notes = st.text_area("Reviewer notes (optional)", height=120,
+                     placeholder="What you changed, what you kept, and why.")
+
+report = build_report(result, st.session_state.get("survey", {}),
+                      reviewer=reviewer, notes=notes, checked=checked)
+d1, d2, d3 = st.columns(3)
+d1.download_button("Download PDF", data=to_pdf(report),
+                   file_name="ai-dignity-lab-report.pdf", mime="application/pdf")
+d2.download_button("Download Word", data=to_docx(report),
+                   file_name="ai-dignity-lab-report.docx",
+                   mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+d3.download_button("Download Markdown", data=to_markdown(report).encode("utf-8"),
+                   file_name="ai-dignity-lab-report.md", mime="text/markdown")
+st.caption("The report is built in your browser session and not saved anywhere.")
 
 st.divider()
 st.caption(HUMAN_REVIEW_STATEMENT)

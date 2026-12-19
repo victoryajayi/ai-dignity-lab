@@ -26,15 +26,8 @@ PRIVACY_NOTICE = (
     "addresses are removed before anything is shown."
 )
 
-# Brief, section 3.5: use this exact text on the About page and in every report.
-HUMAN_REVIEW_STATEMENT = (
-    "AI Dignity Lab is a screening tool. It applies written, published rules to "
-    "text and shows its reasoning. It does not know your context, your law, or "
-    "your people, and it can be wrong in both directions. Use its flags as the "
-    "start of a human review, especially for any text that affects a decision "
-    "about a person: hiring, discipline, credit, housing, benefits, or services. "
-    "Nothing here is legal advice."
-)
+# Brief, section 3.5: the exact human-review statement, kept in one place.
+from engine.report import HUMAN_REVIEW_STATEMENT  # noqa: E402,F401
 
 SEVERITY_LABEL = {"high": "High", "medium": "Medium", "low": "Low"}
 

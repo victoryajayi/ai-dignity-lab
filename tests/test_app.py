@@ -53,3 +53,13 @@ def test_rule_library_search():
     app = run_page("app/pages/2_Rule_Library.py")
     app.text_input[0].input("wheelchair").run()
     assert 1 <= len(app.expander) < 40
+
+
+def test_single_check_offers_three_report_downloads():
+    app = run_page("app/pages/1_Single_Check.py")
+    app.text_area[0].input(DEMO)
+    app.button[0].click().run()
+    assert not app.exception
+    assert len(app.checkbox) == 6
+    labels = [b.proto.label for b in app.get("download_button")]
+    assert labels == ["Download PDF", "Download Word", "Download Markdown"]
