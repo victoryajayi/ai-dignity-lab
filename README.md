@@ -19,7 +19,14 @@ streamlit run app/Home.py
 ```
 
 The app opens at http://localhost:8501 with four pages: Home, Single Check,
-Rule Library, and About.
+Rule Library, and About. Single Check ends with a human review checklist and
+downloadable reports in PDF, Word, and Markdown.
+
+## Workshop kit
+
+The `workshop/` folder holds a 60-minute workshop, "Does Your AI Talk Down to
+People?": a slide-by-slide deck outline, a participant worksheet with an answer
+key, and ten tested before-and-after examples.
 
 ## Test it
 

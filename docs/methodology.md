@@ -23,7 +23,7 @@ Reviewer precision is the number to quote. Label agreement is higher because the
 
 - Every rule carries at least one `should_flag` and one `should_not_flag` example. `pytest` turns each example into a test.
 - Further tests check that rule ids are unique, every rule links to a source, content-type filtering works, broken rule files fail with a clear message, and every corpus label names a real rule.
-- **192 tests pass**, including tests that load every app page. Run them with `pytest`.
+- **210 tests pass**, including tests for every app page, every report format, and the workshop examples. Run them with `pytest`.
 
 ## 3. Independent review
 

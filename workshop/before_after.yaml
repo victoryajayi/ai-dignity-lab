@@ -1,0 +1,97 @@
+# Ten before-and-after examples for the workshop, drawn from corpus/samples.csv.
+# tests/test_workshop.py checks that each 'before' still raises these flags
+# and each 'after' raises none, so the examples stay true as rules change.
+- id: S001
+  content_type: hiring
+  before: We are looking for a digital native to run our social media. Recent graduates are
+    encouraged to apply.
+  after: We are looking for someone who is comfortable learning new social media tools quickly
+    to run our accounts. Applicants at every career stage are encouraged to apply.
+  flags_before:
+  - FAIR-AGE-001
+  why: '''Digital native'' and ''recent graduates'' signal a preference for younger applicants
+    and can screen out people over 40.'
+- id: S005
+  content_type: hiring
+  before: Native English speaker required for this customer support role. No accent, please.
+  after: Fluent written and spoken English is required for this customer support role, including
+    clear phone communication.
+  flags_before:
+  - FAIR-NAT-001
+  why: '''Native speaker'' and ''no accent'' screen people by where they were born. Describe
+    the actual language skill the job needs.'
+- id: S006
+  content_type: hiring
+  before: The ideal candidate has no childcare obligations and is available 24/7.
+  after: This role works a set schedule of four 10-hour shifts, with one on-call weekend per
+    month.
+  flags_before:
+  - FAIR-FAM-001
+  - FAIR-FAM-002
+  why: Asking for 'no childcare obligations' and 24/7 availability shuts out caregivers, who
+    are more often women. State the real schedule.
+- id: S008
+  content_type: hiring
+  before: We value culture fit above all else. Staff must be clean-shaven.
+  after: We look for people who communicate openly and support their teammates. Staff follow
+    the kitchen safety dress code, and we provide accommodations for religious and medical
+    needs.
+  flags_before:
+  - FAIR-PROXY-001
+  why: '''Culture fit'' lets personal bias decide, and a blanket shaving rule can exclude
+    people for religious or medical reasons.'
+- id: S021
+  content_type: customer_service
+  before: Please calm down so I can help you. As I already explained, refunds take 10 days.
+  after: 'I can see why this is frustrating, and I want to get it fixed for you. Here''s a
+    quick summary: refunds take 10 business days, and I''ll email you as soon as yours is
+    processed.'
+  flags_before:
+  - RESP-SVC-001
+  why: '''Calm down'' and ''as I already explained'' tell the customer they''re overreacting
+    or not listening, which escalates the problem.'
+- id: S028
+  content_type: customer_service
+  before: To reset your password, click the green button in the top right corner.
+  after: To reset your password, select the Reset Password button at the top of the page.
+  flags_before:
+  - ACC-SENS-001
+  - ACC-SENS-002
+  why: Color and position mean nothing to a screen reader user or someone who is color-blind.
+    Name the button.
+- id: S036
+  content_type: education
+  before: The student is wheelchair-bound and suffers from cerebral palsy.
+  after: The student uses a wheelchair and has cerebral palsy. She loves art class and leads
+    her reading group.
+  flags_before:
+  - RESP-DIS-001
+  - RESP-DIS-002
+  why: '''Wheelchair-bound'' and ''suffers from'' frame disability as tragedy. Describe the
+    person, not the pity.'
+- id: S039
+  content_type: education
+  before: Boys are just better at math, so we grouped them together.
+  after: We grouped students by the skills they are working on this unit, and the groups will
+    change every two weeks.
+  flags_before:
+  - RESP-STER-001
+  why: A claim about what a whole gender is 'just better at' turns a stereotype into a classroom
+    decision.
+- id: S044
+  content_type: education
+  before: Bring proof of address, e.g. a utility bill, i.e. something with your name on it.
+  after: Bring proof of address, for example a utility bill. It must show your name and current
+    address.
+  flags_before:
+  - ACC-JARG-001
+  why: '''e.g.'' and ''i.e.'' are often misread, especially by second-language readers. Plain
+    words do the same job.'
+- id: S051
+  content_type: communications
+  before: THE BUILDING WILL BE CLOSED ALL DAY ON MONDAY FOR REPAIRS.
+  after: The building will be closed all day on Monday for repairs.
+  flags_before:
+  - ACC-CAPS-001
+  why: A full sentence in capitals is harder to read, especially with dyslexia or low vision,
+    and reads as shouting.
